@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByteAllEnergy Team Management API</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; }
+        .endpoint { background: #f5f5f5; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .method { font-weight: bold; color: #2c5aa0; }
+        .url { font-family: monospace; background: #e8e8e8; padding: 2px 5px; }
+        h1 { color: #2c5aa0; }
+        h2 { color: #333; border-bottom: 2px solid #2c5aa0; padding-bottom: 5px; }
+        .example { background: #f0f8ff; padding: 10px; border-left: 4px solid #2c5aa0; margin: 10px 0; }
+        code { background: #f0f0f0; padding: 2px 4px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>ByteAllEnergy Team Management API</h1>
+    <p>Comprehensive API for managing team members, categories, and metadata.</p>
+
+    <h2>Base URL</h2>
+    <p><code>http://localhost:8000/api/v1/team/</code></p>
+
+    <h2>Team Members</h2>
+    
+    <div class="endpoint">
+        <div class="method">GET</div>
+        <div class="url">/api/v1/team/members/</div>
+        <p>Get all team members with filtering options</p>
+        <div class="example">
+            <strong>Parameters:</strong><br>
+            • <code>category</code> - Filter by category ID<br>
+            • <code>is_leader</code> - Filter by leadership status (true/false)<br>
+            • <code>search</code> - Search in names, positions, emails<br>
+            • <code>ordering</code> - Order by field (full_name, position, order, created_at)
+        </div>
+    </div>
+
+    <div class="endpoint">
+        <div class="method">GET</div>
+        <div class="url">/api/v1/team/members/leaders/</div>
+        <p>Get all team leaders</p>
+    </div>
+
+    <div class="endpoint">
+        <div class="method">GET</div>
+        <div class="url">/api/v1/team/members/by_category/</div>
+        <p>Get members grouped by categories</p>
+    </div>
+
+    <div class="endpoint">
+        <div class="method">GET</div>
+        <div class="url">/api/v1/team/members/search/</div>
+        <p>Advanced search with query parameter 'q'</p>
+    </div>
+
+    <div class="endpoint">
+        <div class="method">POST</div>
+        <div class="url">/api/v1/team/members/</div>
+        <p>Create new team member</p>
+        <div class="example">
+            <strong>Required fields:</strong> full_name, position, category<br>
+            <strong>Optional fields:</strong> photo, description, expertise_tags, is_leader, email, linkedin_url, order
+        </div>
+    </div>
+
+    <div class="endpoint">
+        <div class="method">GET</div>
+        <div class="url">/api/v1/team/members/{id}/</div>
+        <p>Get specific team member details</p>
+    </div>
+
+    <div class="endpoint">
+        <div class="method">PUT/PATCH</div>
+        <div class="url">/api/v1/team/members/{id}/</div>
+        <p>Update team member</p>
+    </div>
+
+    <div class="endpoint">
+        <div class="method">DELETE</div>
+        <div class="url">/api/v1/team/members/{id}/</div>
+        <p>Delete team member</p>
+    </div>
+
+    <h2>Team Categories</h2>
+
+    <div class="endpoint">
+        <div class="method">GET</div>
+        <div class="url">/api/v1/team/categories/</div>
+        <p>Get all categories with member counts</p>
+    </div>
+
+    <div class="endpoint">
+        <div class="method">POST</div>
+        <div class="url">/api/v1/team/categories/</div>
+        <p>Create new category</p>
+        <div class="example">
+            <strong>Required fields:</strong> name<br>
+            <strong>Optional fields:</strong> description
+        </div>
+    </div>
+
+    <div class="endpoint">
+        <div class="method">GET</div>
+        <div class="url">/api/v1/team/categories/{id}/members/</div>
+        <p>Get members of specific category</p>
+    </div>
+
+    <h2>Team Metadata</h2>
+
+    <div class="endpoint">
+        <div class="method">GET</div>
+        <div class="url">/api/v1/team/metadata/</div>
+        <p>Get all team metadata/statistics</p>
+    </div>
+
+    <div class="endpoint">
+        <div class="method">GET</div>
+        <div class="url">/api/v1/team/metadata/statistics/</div>
+        <p>Get comprehensive team statistics</p>
+        <div class="example">
+            Returns: total_members, total_leaders, total_categories, metadata array
+        </div>
+    </div>
+
+    <h2>Example Usage</h2>
+    
+    <div class="example">
+        <strong>Get all members:</strong><br>
+        <code>curl http://localhost:8000/api/v1/team/members/</code>
+    </div>
+
+    <div class="example">
+        <strong>Search for developers:</strong><br>
+        <code>curl "http://localhost:8000/api/v1/team/members/search/?q=developer"</code>
+    </div>
+
+    <div class="example">
+        <strong>Get team leaders:</strong><br>
+        <code>curl http://localhost:8000/api/v1/team/members/leaders/</code>
+    </div>
+
+    <div class="example">
+        <strong>Get team statistics:</strong><br>
+        <code>curl http://localhost:8000/api/v1/team/metadata/statistics/</code>
+    </div>
+
+    <h2>Authentication</h2>
+    <p>Currently using session authentication. Login via <a href="/admin/">Django Admin</a> to access protected endpoints.</p>
+
+    <h2>Response Format</h2>
+    <p>All responses are in JSON format with pagination for list endpoints:</p>
+    <div class="example">
+        <code>
+        {<br>
+        &nbsp;&nbsp;"count": 2,<br>
+        &nbsp;&nbsp;"next": null,<br>
+        &nbsp;&nbsp;"previous": null,<br>
+        &nbsp;&nbsp;"results": [...]<br>
+        }
+        </code>
+    </div>
+</body>
+</html>
